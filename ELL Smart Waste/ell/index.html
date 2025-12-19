@@ -1,89 +1,432 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Welcome to Firebase Hosting</title>
 
-    <!-- update the version number as needed -->
-    <script defer src="/__/firebase/12.7.0/firebase-app-compat.js"></script>
-    <!-- include only the Firebase features as you need -->
-    <script defer src="/__/firebase/12.7.0/firebase-auth-compat.js"></script>
-    <script defer src="/__/firebase/12.7.0/firebase-database-compat.js"></script>
-    <script defer src="/__/firebase/12.7.0/firebase-firestore-compat.js"></script>
-    <script defer src="/__/firebase/12.7.0/firebase-functions-compat.js"></script>
-    <script defer src="/__/firebase/12.7.0/firebase-messaging-compat.js"></script>
-    <script defer src="/__/firebase/12.7.0/firebase-storage-compat.js"></script>
-    <script defer src="/__/firebase/12.7.0/firebase-analytics-compat.js"></script>
-    <script defer src="/__/firebase/12.7.0/firebase-remote-config-compat.js"></script>
-    <script defer src="/__/firebase/12.7.0/firebase-performance-compat.js"></script>
-    <!-- 
-      initialize the SDK after all desired features are loaded, set useEmulator to false
-      to avoid connecting the SDK to running emulators.
-    -->
-    <script defer src="/__/firebase/init.js?useEmulator=true"></script>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ELL SMART WASTE</title>
 
-    <style media="screen">
-      body { background: #ECEFF1; color: rgba(0,0,0,0.87); font-family: Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 0; }
-      #message { background: white; max-width: 360px; margin: 100px auto 16px; padding: 32px 24px; border-radius: 3px; }
-      #message h2 { color: #ffa100; font-weight: bold; font-size: 16px; margin: 0 0 8px; }
-      #message h1 { font-size: 22px; font-weight: 300; color: rgba(0,0,0,0.6); margin: 0 0 16px;}
-      #message p { line-height: 140%; margin: 16px 0 24px; font-size: 14px; }
-      #message a { display: block; text-align: center; background: #039be5; text-transform: uppercase; text-decoration: none; color: white; padding: 16px; border-radius: 4px; }
-      #message, #message a { box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24); }
-      #load { color: rgba(0,0,0,0.4); text-align: center; font-size: 13px; }
-      @media (max-width: 600px) {
-        body, #message { margin-top: 0; background: white; box-shadow: none; }
-        body { border-top: 16px solid #ffa100; }
-      }
-    </style>
-  </head>
-  <body>
-    <div id="message">
-      <h2>Welcome</h2>
-      <h1>Firebase Hosting Setup Complete</h1>
-      <p>You're seeing this because you've successfully setup Firebase Hosting. Now it's time to go build something extraordinary!</p>
-      <a target="_blank" href="https://firebase.google.com/docs/hosting/">Open Hosting Documentation</a>
+<!-- Elegant display font -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  /* ===== GALAXY DARK SYSTEM ===== */
+  --page-bg: #070b1a;
+  --page-bg-2: #0b1026;
+  --card-bg: rgba(18, 24, 55, 0.92);
+  --card-border: rgba(255,255,255,0.06);
+
+  --text-main: #e8ecff;
+  --text-muted: #9aa3d9;
+
+  /* ===== ACCENTS ===== */
+  --accent-orange: #ff8a2a;
+  --accent-orange-2: #ff6a00;
+  --accent-pink: #ff2f92;
+
+  --radius: 16px;
+  --max-cm: 50;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(255,47,146,0.08), transparent 60%),
+    radial-gradient(900px 500px at 10% 110%, rgba(255,138,42,0.08), transparent 55%),
+    linear-gradient(180deg, var(--page-bg-2), var(--page-bg));
+  color: var(--text-main);
+  padding:20px;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---------- WRAPPER ---------- */
+.wrap{
+  max-width:1100px;
+  margin:0 auto;
+}
+
+/* ---------- BRAND ---------- */
+.brand{
+  text-align:center;
+  margin-bottom:22px;
+}
+
+h1{
+  margin:0;
+  font-family:"Playfair Display", serif;
+  font-size:32px;
+  letter-spacing:0.6px;
+  background: linear-gradient(
+    90deg,
+    var(--accent-orange),
+    var(--accent-pink)
+  );
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.subtitle{
+  margin-top:6px;
+  font-size:14px;
+  color:var(--text-muted);
+}
+
+/* ---------- MAIN CARD ---------- */
+.card{
+  display:flex;
+  flex-direction:column;
+  background:var(--card-bg);
+  border-radius:var(--radius);
+  border:1px solid var(--card-border);
+  backdrop-filter: blur(14px);
+  box-shadow:
+    0 20px 60px rgba(0,0,0,0.55),
+    inset 0 0 0 1px rgba(255,255,255,0.02);
+  overflow:hidden;
+}
+
+/* ---------- STATUS ---------- */
+.status{
+  padding:20px 16px 14px;
+}
+
+.status h2{
+  margin:0;
+  text-align:center;
+  font-size:20px;
+  color:var(--accent-orange);
+}
+
+.status p{
+  text-align:center;
+  color:var(--text-muted);
+  margin:10px 0 12px;
+}
+
+/* ---------- GAUGE ---------- */
+.gauge-area{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  position:relative;
+}
+
+.gauge-svg{
+  max-width:440px;
+}
+
+/* background arc */
+.gauge-bg{
+  stroke:#1e2448;
+}
+
+/* foreground arc animation */
+.gauge-path{
+  stroke-linecap:round;
+  transition:
+    stroke-dashoffset 700ms cubic-bezier(.2,.9,.2,1),
+    stroke 500ms ease;
+}
+
+/* ---------- GAUGE CENTER ---------- */
+.gauge-center{
+  position:absolute;
+  top:60%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:150px;
+  background:
+    linear-gradient(180deg, #141a3b, #0d1230);
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,0.08);
+  box-shadow:
+    0 12px 28px rgba(0,0,0,0.6),
+    inset 0 0 0 1px rgba(255,255,255,0.02);
+  text-align:center;
+  padding:14px 10px;
+}
+
+.gauge-center .val{
+  font-size:42px;
+  font-weight:800;
+  color:var(--accent-orange);
+}
+
+.gauge-center .val span{
+  font-size:16px;
+  opacity:0.8;
+  margin-left:6px;
+}
+
+.gauge-center .lbl{
+  margin-top:6px;
+  font-size:13px;
+  color:var(--text-muted);
+  font-weight:600;
+}
+
+/* ---------- CALL BUTTON ---------- */
+.call{
+  margin-top:10px;
+  display:flex;
+  justify-content:center;
+}
+
+.call a{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 18px;
+  border-radius:14px;
+  text-decoration:none;
+  color:#fff;
+  font-weight:800;
+  background:
+    linear-gradient(90deg,
+      var(--accent-orange),
+      var(--accent-pink)
+    );
+  box-shadow:
+    0 10px 26px rgba(255,100,60,0.35);
+}
+
+/* ---------- IMAGE ---------- */
+.image-card{
+  position:relative;
+  min-height:260px;
+}
+
+.image-card img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:brightness(0.9) contrast(1.05);
+}
+
+/* ---------- IMAGE LABEL ---------- */
+.unit-box{
+  position:absolute;
+  left:18px;
+  bottom:18px;
+  color:#fff;
+}
+
+.unit{
+  font-size:32px;
+  font-weight:900;
+}
+
+.addr{
+  font-size:18px;
+  font-weight:700;
+  opacity:0.95;
+}
+
+/* ---------- DESKTOP ---------- */
+@media(min-width:880px){
+  .card{flex-direction:row;}
+  .status{flex:0 0 55%;}
+  .image-card{flex:0 0 45%;}
+}
+
+/* ---------- MOBILE ---------- */
+@media(max-width:480px){
+  .gauge-center{width:120px;}
+  .unit{font-size:26px;}
+}
+</style>
+
+</head>
+<body>
+  <div class="wrap" role="main">
+
+    <!-- BRAND HEADER (title centered) -->
+    <div class="brand" role="banner" aria-hidden="false">
+      <div class="brand-inner">
+        <h1>ELL SMART WASTE</h1>
+        <div class="subtitle">
+          IoT-Based Smart Monitoring & Notification System
+        </div>
+      </div>
     </div>
-    <p id="load">Firebase SDK Loading&hellip;</p>
 
-    <script>
-      document.addEventListener('DOMContentLoaded', function() {
-        const loadEl = document.querySelector('#load');
-        // // 🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥
-        // // The Firebase SDK is initialized and available here!
-        //
-        // firebase.auth().onAuthStateChanged(user => { });
-        // firebase.database().ref('/path/to/ref').on('value', snapshot => { });
-        // firebase.firestore().doc('/foo/bar').get().then(() => { });
-        // firebase.functions().httpsCallable('yourFunction')().then(() => { });
-        // firebase.messaging().requestPermission().then(() => { });
-        // firebase.storage().ref('/path/to/ref').getDownloadURL().then(() => { });
-        // firebase.analytics(); // call to activate
-        // firebase.analytics().logEvent('tutorial_completed');
-        // firebase.performance(); // call to activate
-        //
-        // // 🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥
+    <!-- MAIN CONTENT: single combined white card (responsive) -->
+    <div class="card" id="mainCard">
 
-        try {
-          let app = firebase.app();
-          let features = [
-            'auth', 
-            'database', 
-            'firestore',
-            'functions',
-            'messaging', 
-            'storage', 
-            'analytics', 
-            'remoteConfig',
-            'performance',
-          ].filter(feature => typeof app[feature] === 'function');
-          loadEl.textContent = `Firebase SDK loaded with ${features.join(', ')}`;
-        } catch (e) {
-          console.error(e);
-          loadEl.textContent = 'Error loading the Firebase SDK, check the console.';
+      <!-- STATUS / GAUGE (left on desktop, top on mobile) -->
+      <section class="status" aria-label="Live status and gauge">
+        <div>
+          <h2>Live Status</h2>
+          <p id="liveText">Waste Bin Level</p>
+        </div>
+
+        <div class="gauge-area">
+          <!-- Gauge SVG -->
+          <svg class="gauge-svg" viewBox="0 0 240 130" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+            <defs>
+            <!-- BACKGROUND TRACK (galaxy navy) -->
+            <linearGradient id="gTrack" x1="0%" x2="100%">
+                <stop offset="0%" stop-color="#1b224a"/>
+                <stop offset="100%" stop-color="#232a5e"/>
+            </linearGradient>
+
+            <!-- FOREGROUND LEVEL (orange → pink) -->
+            <linearGradient id="gStroke" x1="0%" x2="100%">
+                <stop offset="0%" stop-color="#ff8a2a"/>
+                <stop offset="70%" stop-color="#ff6a00"/>
+                <stop offset="100%" stop-color="#ff2f92"/>
+            </linearGradient>
+            </defs>
+
+
+            <!-- background track (pale) -->
+            <path
+                d="M20 120 A100 100 0 0 1 220 120"
+                fill="none"
+                stroke="url(#gTrack)"
+                stroke-width="22"
+                stroke-linecap="round"
+             />
+
+            <!-- foreground arc (controlled via JS) -->
+            <path
+              id="gpath"
+              d="M20 120 A100 100 0 0 1 220 120"
+              fill="none"
+              stroke="url(#gStroke)"
+              stroke-width="22"
+              stroke-linecap="round"
+              stroke-dasharray="314.159"
+              stroke-dashoffset="314.159"
+              class="gauge-path"
+            />
+          </svg>
+
+          <!-- numeric center overlay -->
+          <div class="gauge-center" role="status" aria-live="polite" aria-atomic="true">
+            <div class="val" id="cmValue">3<span>cm</span></div>
+            <div class="lbl" id="cmStatus">Normal</div>
+          </div>
+
+          <div class="call">
+            <a id="callBtn" href="tel:+601127381512">📞 Call PIC: Wan (+6011-2738 1512)</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- IMAGE SECTION (right on desktop, bottom on mobile) -->
+      <section class="image-card" aria-label="Camera image">
+        <!-- the file path below points to the uploaded image in the session environment -->
+        <img src="https://media.istockphoto.com/id/1407726111/photo/concierge-valet-door-to-door-trash-collection-services-for-apartment-with-garbage-in-bin-and.jpg?s=612x612&w=0&k=20&c=CmC9cNenrQCqCjfT3TqgZd4USUyb7_IDwZqJntij9SA="
+             alt="Bin in Ell Apartment Sunway"
+             loading="lazy" />
+        <div class="unit-box">
+          <div class="unit">Unit 77</div>
+          <div class="addr">Level 9, Ell Apartment, Sunway, Selangor</div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+<script>
+(function(){
+  const maxCm = Number(getComputedStyle(document.documentElement).getPropertyValue('--max-cm')) || 50;
+  const gpath = document.getElementById('gpath');
+  const cmValue = document.getElementById('cmValue');
+  const cmStatus = document.getElementById('cmStatus');
+  const liveText = document.getElementById('liveText');
+  const range = document.getElementById('simRange'); // may be null
+
+  // Arc math: semicircle radius R = 100 => semicircumference = PI * R
+  const R = 100;
+  const arcLength = Math.PI * R; // ≈ 314.159
+  // set dasharray once (safe if gpath exists)
+  if (gpath) gpath.style.strokeDasharray = arcLength;
+
+  function setGauge(percent){
+    percent = Math.max(0, Math.min(100, Number(percent)));
+
+    // stroke dashoffset: arcLength - filledLength
+    const filledLength = (percent / 100) * arcLength;
+    const dashOffset = arcLength - filledLength;
+    if (gpath) gpath.style.strokeDashoffset = dashOffset;
+
+    // update labels: map percent -> cm
+    const cm = +( (percent/100) * maxCm ).toFixed(1);
+    if (cmValue){
+      while (cmValue.firstChild) cmValue.removeChild(cmValue.firstChild);
+      cmValue.appendChild(document.createTextNode((cm % 1 === 0 ? cm.toFixed(0) : cm.toFixed(1))));
+      const span = document.createElement('span');
+      span.textContent = 'cm';
+      span.style.fontSize = '0.45em';
+      span.style.marginLeft = '6px';
+      cmValue.appendChild(span);
+    }
+
+    if (liveText){
+      let status = "Normal";
+      if (cm >= maxCm * 1.00){ status="Critical"; }
+      else if (cm >= maxCm * 0.8){ status="Warning"; }
+
+      if (cmStatus) cmStatus.textContent = status;
+      liveText.textContent = live;
+
+      // color numeric according to severity
+      if (cmValue){
+        if (status === "Critical"){
+          cmValue.style.color = "#d83a00";
+        } else if (status === "Warning"){
+          cmValue.style.color = "#ff8b2b";
+        } else {
+          cmValue.style.color = "#ff7a2d";
         }
-      });
-    </script>
-  </body>
+      }
+    }
+  }
+
+  // initialize: show 5cm example (percent = 5/maxCm * 100)
+  const initialPercent = (5 / maxCm) * 100;
+  setGauge(initialPercent);
+
+  // If there's an input range (demo), wire it safely
+  if (range){
+    range.addEventListener('input', function(e){
+      setGauge(e.target.value);
+    });
+  }
+
+  // small automatic demo animation on wide screens (safe if range absent)
+  let animTimer = null;
+  function startDemo(){
+    if (window.innerWidth >= 880){
+      let val = range ? Number(range.value) : initialPercent;
+      let dir = 1;
+      animTimer = setInterval(()=>{
+        val += dir * (3 + Math.random()*5);
+        if (val > 92) dir = -1;
+        if (val < 6) dir = 1;
+        val = Math.max(0, Math.min(100, val));
+        if (range) range.value = Math.round(val);
+        setGauge(Math.round(val));
+      }, 2000 + Math.random()*1200);
+    }
+  }
+  function stopDemo(){ if (animTimer) clearInterval(animTimer); animTimer = null; }
+
+  startDemo();
+  window.addEventListener('resize', ()=>{ stopDemo(); startDemo(); });
+
+  // keep callBtn behavior native
+  const callBtn = document.getElementById('callBtn');
+  if (callBtn) callBtn.addEventListener('click', function(){ /* native tel: will handle */ });
+
+})();
+</script>
+
+</body>
 </html>
