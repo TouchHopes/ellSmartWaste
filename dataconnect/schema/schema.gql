@@ -1,0 +1,47 @@
+type User @table {
+  displayName: String!
+  email: String!
+  createdAt: Timestamp!
+  organization: String
+  phoneNumber: String
+}
+
+type Receptacle @table {
+  name: String!
+  location: String!
+  capacity: Int!
+  unit: String!
+  createdAt: Timestamp!
+  type: String
+  lastEmptiedAt: Timestamp
+  user: User
+}
+
+type SensorData @table {
+  fillLevel: Float!
+  timestamp: Timestamp!
+  receptacle: Receptacle
+}
+
+type Alert @table {
+  type: String!
+  message: String!
+  timestamp: Timestamp!
+  isDismissed: Boolean!
+  receptacle: Receptacle
+}
+
+type CollectionRoute @table {
+  name: String!
+  createdAt: Timestamp!
+  description: String
+  scheduledAt: Timestamp
+  completedAt: Timestamp
+  user: User
+}
+
+type RouteReceptacle @table(key: ["collectionRoute", "receptacle"]) {
+  orderInRoute: Int!
+  collectionRoute: CollectionRoute!
+  receptacle: Receptacle!
+}

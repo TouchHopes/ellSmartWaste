@@ -1,0 +1,36 @@
+mutation CreateReceptacle($userId: UUID!, $capacity: Int!, $location: String!, $name: String!, $unit: String!) @auth(level: USER) {
+  receptacle_insert(data: {
+    userId: $userId,
+    capacity: $capacity,
+    createdAt_expr: "request.time",
+    location: $location,
+    name: $name,
+    unit: $unit
+  })
+}
+
+query ListReceptaclesForUser($userId: UUID!) @auth(level: USER) {
+  receptacles(where: {userId: {eq: $userId}}) {
+    id
+    name
+    capacity
+    location
+    unit
+    createdAt
+    lastEmptiedAt
+  }
+}
+
+mutation UpdateReceptacleLastEmptiedAt($id: UUID!) @auth(level: USER) {
+  receptacle_update(key: {id: $id}, data: {lastEmptiedAt_expr: "request.time"})
+}
+
+query ListAlertsForReceptacle($receptacleId: UUID!) @auth(level: USER) {
+  alerts(where: {receptacleId: {eq: $receptacleId}}) {
+    id
+    type
+    message
+    timestamp
+    isDismissed
+  }
+}

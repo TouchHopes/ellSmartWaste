@@ -1,0 +1,48 @@
+mutation CreateDemoData @transaction @auth(level: PUBLIC, insecureReason: "This operation is used to seed the database with demo data and is safe to expose to the public.") {
+  user_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440000",
+      displayName: "demouser1",
+      email: "demouser1@example.com",
+      createdAt: "2024-04-26T12:00:00Z"
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440001",
+      displayName: "demouser2",
+      email: "demouser2@example.com",
+      createdAt: "2024-04-26T12:00:00Z"
+    }
+  ])
+  receptacle_insertMany(data: [
+    {
+      id: "650e8400-e29b-41d4-a716-446655440000",
+      userId: "550e8400-e29b-41d4-a716-446655440000",
+      capacity: 100,
+      createdAt: "2024-04-26T12:00:00Z",
+      location: "123 Main St",
+      name: "Receptacle 1",
+      unit: "lbs"
+    },
+    {
+      id: "650e8400-e29b-41d4-a716-446655440001",
+      userId: "550e8400-e29b-41d4-a716-446655440001",
+      capacity: 200,
+      createdAt: "2024-04-26T12:00:00Z",
+      location: "456 Elm St",
+      name: "Receptacle 2",
+      unit: "lbs"
+    }
+  ])
+  sensorData_insertMany(data: [
+    {
+      receptacleId: "650e8400-e29b-41d4-a716-446655440000",
+      fillLevel: 0.5,
+      timestamp: "2024-04-26T12:00:00Z"
+    },
+    {
+      receptacleId: "650e8400-e29b-41d4-a716-446655440001",
+      fillLevel: 0.75,
+      timestamp: "2024-04-26T12:00:00Z"
+    }
+  ])
+}
